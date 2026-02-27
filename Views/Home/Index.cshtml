@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <div class="container-fluid py-3">
+        <h1 class="display-6">GST Billing System</h1>
+        <p class="lead">Create GST invoices, auto-calculate tax, and print bill summaries.</p>
+        <a asp-controller="Invoice" asp-action="Create" class="btn btn-primary">Create New Invoice</a>
+        <a asp-controller="Invoice" asp-action="Index" class="btn btn-outline-secondary ms-2">View Invoices</a>
+    </div>
+</div>

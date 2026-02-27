@@ -1,0 +1,60 @@
+@model GSTBilling.ViewModels.CreateInvoiceViewModel
+@{
+    ViewData["Title"] = "Create Invoice";
+}
+
+<h2>Create GST Invoice</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label asp-for="CustomerId" class="form-label"></label>
+            <select asp-for="CustomerId" asp-items="Model.Customers" class="form-select">
+                <option value="">Select customer</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="InvoiceDate" class="form-label"></label>
+            <input asp-for="InvoiceDate" type="date" class="form-control" />
+        </div>
+    </div>
+
+    <h5>Items</h5>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th width="180">Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Model.Lines.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <select asp-for="Lines[i].ProductId" class="form-select">
+                            <option value="">Select product</option>
+                            @foreach (var p in Model.Products)
+                            {
+                                <option value="@p.Id">@p.Name (@p.UnitPrice.ToString("C") | GST @p.GstRate%)</option>
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        <input asp-for="Lines[i].Quantity" class="form-control" min="1" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Save Invoice</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
